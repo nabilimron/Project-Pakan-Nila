@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JUKU NILA - Sistem Pendukung Keputusan Pakan Ikan Nila</title>
+    <title>JUKU NILA — Sistem Pendukung Keputusan Dosis Pakan Ikan Nila</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-
     <header class="navbar">
-        <div class="container navbar-inner">
+        <div class="container nav-inner">
             <a href="{{ url_for('beranda') }}" class="brand">JUKU NILA</a>
-
             <nav class="nav-links">
                 <a href="{{ url_for('beranda') }}"
                    class="nav-link {{ 'active' if active_page == 'beranda' else '' }}">
@@ -26,8 +24,7 @@
                     Tentang
                 </a>
             </nav>
-
-            <div class="nav-spacer"></div>
+            <div class="nav-spacer" aria-hidden="true"></div>
         </div>
     </header>
 
@@ -37,15 +34,14 @@
 
     <footer class="footer">
         <div class="container footer-inner">
-            <div>
-                <span class="footer-brand">JUKU NILA</span>
+            <div class="footer-left">
+                <strong class="footer-brand">JUKU NILA</strong>
                 <span>Budidaya lebih cerdas, pakan lebih efisien.</span>
             </div>
-            <div>
+            <div class="footer-right">
                 Rekomendasi sebagai pendukung keputusan budidaya.
             </div>
         </div>
     </footer>
-
 </body>
 </html>
