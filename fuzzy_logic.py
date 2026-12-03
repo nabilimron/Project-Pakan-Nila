@@ -113,9 +113,22 @@ def cek_kelayakan_air(suhu, ph, kekeruhan):
     return True, "Kondisi air mendukung pemberian pakan."
 
 
+def _format_himpunan_aktif(mu_dict, ideal_labels):
+    """Menyaring himpunan fuzzy dengan derajat keanggotaan > 0."""
+    aktif = []
+    for label, val in mu_dict.items():
+        if val > 0:
+            aktif.append({
+                'label': label,
+                'mu': round(val, 2),
+                'is_ideal': label in ideal_labels
+            })
+    return aktif
+
+
 def hitung_dosis_fuzzy(suhu, ph, kekeruhan, bobot):
     """
-    Menjalankan proses Fuzzy Mamdani lengkap:
+    Menjalankan proses Fuzzy Mamdani:
     1. Fuzzifikasi -> 2. Evaluasi 81 Aturan (MIN) -> 3. Agregasi (MAX) -> 4. Defuzzifikasi Centroid.
     """
     mu_suhu = {
@@ -139,6 +152,13 @@ def hitung_dosis_fuzzy(suhu, ph, kekeruhan, bobot):
         'Besar': _eval_trap(bobot, [250, 400, 500, 500]),
     }
 
+    fuzzifikasi = [
+        {'variabel': 'Suhu Air', 'nilai': f"{suhu} °C", 'himpunan': _format_himpunan_aktif(mu_suhu, ('Normal',))},
+        {'variabel': 'pH Air', 'nilai': f"{ph}", 'himpunan': _format_himpunan_aktif(mu_ph, ('Normal',))},
+        {'variabel': 'Kekeruhan', 'nilai': f"{kekeruhan} NTU", 'himpunan': _format_himpunan_aktif(mu_keruh, ('Jernih',))},
+        {'variabel': 'Bobot Ikan', 'nilai': f"{bobot} g", 'himpunan': _format_himpunan_aktif(mu_bobot, ('Sedang', 'Besar'))},
+    ]
+
     z = np.linspace(0, 100, 1001)
     mf_output = {
         'Sedikit': trapmf(z, [0, 0, 25, 50]),
@@ -160,12 +180,13 @@ def hitung_dosis_fuzzy(suhu, ph, kekeruhan, bobot):
             implikasi = np.minimum(alpha, mf_output[rule['output']])
             agregasi = np.maximum(agregasi, implikasi)
 
+            label_keruh = 'Rendah' if rule['kekeruhan'] == 'Jernih' else rule['kekeruhan']
             aturan_aktif.append({
                 'no': rule['no'],
                 'alpha': round(alpha, 2),
                 'if_text': (
                     f"IF Suhu {rule['suhu']} AND pH {rule['ph']} "
-                    f"AND Kekeruhan {rule['kekeruhan']} AND Bobot {rule['bobot']} (α = {alpha:.2f})"
+                    f"AND Kekeruhan {label_keruh} AND Bobot {rule['bobot']}"
                 ),
                 'then_text': f"THEN Dosis {rule['output']}"
             })
@@ -178,7 +199,6 @@ def hitung_dosis_fuzzy(suhu, ph, kekeruhan, bobot):
         dosis_crisp = float(np.sum(z * agregasi) / np.sum(agregasi))
 
     dosis_final = round(dosis_crisp, 1)
-
     layak, keterangan_air = cek_kelayakan_air(suhu, ph, kekeruhan)
 
     if not layak:
@@ -186,8 +206,9 @@ def hitung_dosis_fuzzy(suhu, ph, kekeruhan, bobot):
             'dosis': 0.0,
             'kategori': 'Tunda Pakan',
             'status_layak': False,
-            'status_teks': 'Status Air: Tidak Layak (Tunda Pakan)',
+            'status_teks': 'Status Air: Tidak Layak',
             'status_ket': keterangan_air,
+            'fuzzifikasi': fuzzifikasi,
             'aturan': aturan_aktif
         }
 
@@ -204,5 +225,6 @@ def hitung_dosis_fuzzy(suhu, ph, kekeruhan, bobot):
         'status_layak': True,
         'status_teks': 'Status Air: Layak',
         'status_ket': keterangan_air,
+        'fuzzifikasi': fuzzifikasi,
         'aturan': aturan_aktif
     }

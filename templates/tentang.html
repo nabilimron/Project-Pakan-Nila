@@ -1,75 +1,75 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="about-header">
-    <p class="eyebrow">TENTANG JUKU NILA</p>
-    <h1 class="about-title">Teknologi sederhana untuk budidaya yang lebih cerdas.</h1>
-    <p class="section-subtitle">Kenali tujuan, parameter, dan pendekatan di balik rekomendasi pakan ikan nila.</p>
-</section>
+<div class="tentang-header">
+    <span class="eyebrow">TENTANG JUKU NILA</span>
+    <h1 class="page-title">Teknologi sederhana untuk budidaya yang lebih cerdas.</h1>
+    <p class="page-subtitle">Kenali tujuan, parameter, dan pendekatan di balik rekomendasi pakan ikan nila.</p>
+</div>
 
-<section class="grid-2">
-    <div class="card-white">
-        <h2 class="card-title">Apa itu JUKU NILA?</h2>
-        <p class="about-text">
+<!-- 2 Kartu Atas -->
+<div class="tentang-top-grid">
+    <div class="card-white about-card">
+        <h2 class="card-heading">Apa itu JUKU NILA?</h2>
+        <p>
             JUKU NILA adalah sistem pendukung keputusan untuk membantu pembudidaya menentukan dosis pakan ikan nila berdasarkan kondisi air dan bobot ikan.
         </p>
-        <p class="about-text">
+        <p style="margin-top: 16px;">
             Dengan logika fuzzy, kondisi budidaya diterjemahkan menjadi rekomendasi dosis beserta aturan yang mendasarinya.
         </p>
     </div>
 
-    <div class="card-mint">
-        <h2 class="card-title">4 parameter yang dipertimbangkan</h2>
-        <div class="param-grid">
-            <div class="param-item">
-                <h4>Suhu air</h4>
-                <p>Temperatur air dalam &deg;C</p>
+    <div class="card-mint about-card">
+        <h2 class="card-heading">4 parameter yang dipertimbangkan</h2>
+        <div class="param-info-grid">
+            <div>
+                <strong class="param-info-title">Suhu air</strong>
+                <span>Temperatur air dalam &deg;C</span>
             </div>
-            <div class="param-item">
-                <h4>pH air</h4>
-                <p>Tingkat keasaman air</p>
+            <div>
+                <strong class="param-info-title">pH air</strong>
+                <span>Tingkat keasaman air</span>
             </div>
-            <div class="param-item">
-                <h4>Kekeruhan</h4>
-                <p>Kejernihan air dalam NTU</p>
+            <div>
+                <strong class="param-info-title">Kekeruhan</strong>
+                <span>Kejernihan air dalam NTU</span>
             </div>
-            <div class="param-item">
-                <h4>Bobot ikan</h4>
-                <p>Berat ikan dalam gram</p>
+            <div>
+                <strong class="param-info-title">Bobot ikan</strong>
+                <span>Berat ikan dalam gram</span>
             </div>
         </div>
     </div>
-</section>
+</div>
 
-<section class="section-block">
-    <h2 class="section-title">Rekomendasi yang bisa dipahami.</h2>
-
-    <div class="grid-3">
-        <div class="step-card">
+<!-- Bagian Tengah 3 Kartu -->
+<section class="tentang-mid">
+    <h2 class="section-heading">Rekomendasi yang bisa dipahami.</h2>
+    <div class="grid-3" style="margin-top: 18px;">
+        <div class="card-white about-mini-card">
             <h3>Berbasis kondisi budidaya</h3>
             <p>Masukan dari pengukuran Anda menjadi dasar evaluasi dosis pakan.</p>
         </div>
-
-        <div class="step-card">
+        <div class="card-white about-mini-card">
             <h3>Aturan yang transparan</h3>
             <p>Aturan fuzzy aktif ditampilkan agar hasilnya lebih mudah ditelusuri.</p>
         </div>
-
-        <div class="step-card">
+        <div class="card-white about-mini-card">
             <h3>Tetap dalam kendali Anda</h3>
             <p>Gunakan hasil sebagai pertimbangan, bukan pengganti pengamatan langsung.</p>
         </div>
     </div>
 </section>
 
-<section class="cta-banner">
+<!-- Banner CTA Bawah -->
+<section class="card-mint cta-banner">
     <div>
-        <h3>Siap menghitung dosis pakan?</h3>
-        <p>Masukkan hasil pengukuran terbaru di halaman Sistem.</p>
+        <h3 class="cta-title">Siap menghitung dosis pakan?</h3>
+        <p class="cta-sub">Masukkan hasil pengukuran terbaru di halaman Sistem.</p>
     </div>
-    <a href="{{ url_for('sistem') }}" class="btn btn-primary">
+    <a href="{{ url_for('sistem') }}" class="btn-primary">
         <span>Buka Sistem</span>
-        <span>&rarr;</span>
+        <span class="arrow-icon">&rarr;</span>
     </a>
 </section>
 {% endblock %}
